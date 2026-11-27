@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html class="dark scroll-smooth" lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Satria P.E — Visual Communication Design Portfolio</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <style>
+    @layer base {
+      html {
+        scroll-behavior: smooth;
+        overflow-y: auto;
+      }
+      html, body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+      main > :first-child {
+        margin-top: 0 !important;
+      }
+      main > :last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #131316;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #7a101e;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #fabc33;
+    }
+    @keyframes sparklePulse {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.2) rotate(15deg);
+        opacity: 1;
+        filter: drop-shadow(0 0 8px rgba(245,184,46,0.6));
+      }
+    }
+    @keyframes sparklePulseAlt {
+      0%, 100% {
+        transform: scale(1) rotate(0deg);
+        opacity: 0.75;
+      }
+      50% {
+        transform: scale(1.25) rotate(-15deg);
+        opacity: 1;
+        filter: drop-shadow(0 0 8px rgba(122,16,30,0.7));
+      }
+    }
+    .ambient-sparkle-1 {
+      animation: sparklePulse 3s ease-in-out infinite;
+    }
+    .ambient-sparkle-2 {
+      animation: sparklePulseAlt 3.5s ease-in-out infinite 0.7s;
+    }
+    .ambient-sparkle-3 {
+      animation: sparklePulse 2.8s ease-in-out infinite 1.4s;
+    }
+    .star-burst-particle {
+      pointer-events: none;
+      position: absolute;
+      z-index: 40;
+      will-change: transform, opacity;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.8s ease-out;
+    }
+  </style>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#fabc33",
+            "primary-container": "#7a101e",
+            "tertiary-fixed": "#e2e2e2",
+            "secondary": "#fabc33",
+            "primary-fixed": "#ffdad9",
+            "inverse-primary": "#a9353c",
+            "on-secondary-fixed": "#261900",
+            "outline": "#a68a89",
+            "error-container": "#93000a",
+            "on-secondary": "#412d00",
+            "inverse-surface": "#e4e2e5",
+            "surface-bright": "#39393c",
+            "on-background": "#e4e2e5",
+            "surface-container-low": "#1b1b1e",
+            "tertiary-container": "#3b3d3d",
+            "secondary-container": "#d29900",
+            "surface-dim": "#131316",
+            "outline-variant": "#574141",
+            "on-primary-fixed": "#410008",
+            "on-tertiary-container": "#a6a7a8",
+            "background": "#131316",
+            "on-primary-fixed-variant": "#881c27",
+            "on-error-container": "#ffdad6",
+            "tertiary": "#c6c6c7",
+            "inverse-on-surface": "#303033",
+            "tertiary-fixed-dim": "#c6c6c7",
+            "on-tertiary-fixed": "#1a1c1c",
+            "secondary-fixed": "#ffdea5",
+            "surface": "#131316",
+            "surface-container-high": "#2a2a2d",
+            "on-secondary-container": "#4c3500",
+            "error": "#ffb4ab",
+            "primary": "#ffb3b2",
+            "surface-tint": "#ffb3b2",
+            "surface-container-lowest": "#0e0e11",
+            "primary-fixed-dim": "#ffb3b2",
+            "on-surface": "#e4e2e5",
+            "on-tertiary-fixed-variant": "#454747",
+            "on-error": "#690005",
+            "on-primary-container": "#ff8284",
+            "surface-container-highest": "#343437",
+            "surface-container": "#1f1f22",
+            "on-surface-variant": "#debfbe",
+            "surface-variant": "#343437",
+            "on-tertiary": "#2f3131",
+            "on-secondary-fixed-variant": "#5d4200",
+            "on-primary": "#680013"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-2xl": "4rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "margin": "2.5rem",
+            "gutter-mobile": "1rem",
+            "margin-mobile": "1.25rem"
+          },
+          "fontFamily": {
+            "body-md": ["Plus Jakarta Sans", "sans-serif"],
+            "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+            "headline-lg-mobile": ["Syne", "sans-serif"],
+            "headline-md": ["Syne", "sans-serif"],
+            "sticker-badge": ["Space Grotesk", "sans-serif"],
+            "headline-lg": ["Syne", "sans-serif"],
+            "display-hero": ["Syne", "sans-serif"],
+            "label-caps": ["Space Grotesk", "sans-serif"],
+            "headline-sm": ["Syne", "sans-serif"],
+            "body-sm": ["Plus Jakarta Sans", "sans-serif"],
+            "display-hero-mobile": ["Syne", "sans-serif"]
+          },
+          "fontSize": {
+            "body-md": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "500" }],
+            "headline-lg-mobile": ["30px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "800" }],
+            "headline-md": ["28px", { "lineHeight": "34px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "sticker-badge": ["14px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }],
+            "headline-lg": ["44px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "display-hero": ["72px", { "lineHeight": "76px", "letterSpacing": "-0.03em", "fontWeight": "800" }],
+            "label-caps": ["12px", { "lineHeight": "16px", "letterSpacing": "0.12em", "fontWeight": "700" }],
+            "headline-sm": ["22px", { "lineHeight": "28px", "letterSpacing": "0em", "fontWeight": "700" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "display-hero-mobile": ["40px", { "lineHeight": "44px", "letterSpacing": "-0.02em", "fontWeight": "800" }]
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-surface-variant font-body-md text-on-surface antialiased selection:bg-secondary selection:text-on-secondary">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-surface-variant/90 backdrop-blur-md border-b-[1.5px] border-surface-bright">
+    <div class="h-20 w-full px-margin-mobile md:px-margin flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <a class="flex items-center gap-3 group" href="#hero-section">
+          <img alt="Satria P.E Sticker Logo" class="h-8 w-auto object-contain transition-transform group-hover:rotate-6" src="https://lh3.googleusercontent.com/aida/ALJJyrDWyE5x1JYhjf0i9JxLrUKqDN0uO4igCYaXf4ufIY8D465RmyiQUxYRK8Ta8e19xIUZGprtuXGzR1AqLUazz2PQawstV_yt6Y4YN3SdfC7nrWut2J848s5DrgoSqXZFiSffNTPzIj4I44K4jFdVZUyXdu5odKEwOusbswj9zKAAArsHcHaQ9qE7XWltHccdWNPeSlxVL6XWmLvN2jfzFzljWWKlsVPa4cdFmIQOQV0">
+          <div class="flex flex-col">
+            <span class="font-headline-sm text-headline-sm uppercase tracking-tight text-on-surface leading-none">SATRIA P.E</span>
+            <span class="font-label-caps text-label-caps uppercase text-secondary tracking-widest mt-0.5">DKV // CREATIVE DIRECTION</span>
+          </div>
+        </a>
+        <div class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-0.5 border border-outline-variant bg-surface-container-high rotate-[-2deg] shadow-[2px_2px_0px_#0e0e11]">
+          <span class="font-sticker-badge text-sticker-badge text-secondary">✦</span>
+          <span class="font-label-caps text-label-caps uppercase text-tertiary">STUDENT ARCHIVE</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-6 md:gap-8">
+        <nav class="hidden md:flex items-center gap-2" id="main-nav">
+          <a class="nav-link px-3.5 py-2 font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#hero-section">About</a>
+          <a class="nav-link px-3.5 py-2 font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#education">Education</a>
+          <a class="nav-link px-3.5 py-2 font-label-caps text-label-caps uppercase tracking-wider transition-all bg-primary-container text-on-primary font-bold shadow-[2px_2px_0px_#fabc33]" href="#selected-works">Works</a>
+          <a class="nav-link px-3.5 py-2 font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#sticker-works">Stickers</a>
+          <a class="nav-link px-3.5 py-2 font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" href="#contact">Contact</a>
+        </nav>
+
+        <div class="flex items-center gap-3 pl-4 border-l border-outline-variant">
+          <a class="hidden sm:inline-flex items-center gap-2 px-4 py-2 bg-secondary text-on-secondary font-label-caps text-label-caps uppercase tracking-wider border-2 border-surface-bright shadow-[3px_3px_0px_#7a101e] hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[1px_1px_0px_#7a101e] transition-all" href="#contact">
+            <span>HIRE SATRIA</span>
+          </a>
+          <div class="relative p-0.5 border-2 border-secondary bg-surface-container-lowest shadow-[2px_2px_0px_#fabc33]">
+            <img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkRtJHSacHn_8IxvbVDaGOZfEJOSIAJg-uoxc385JfnFv9kZTXh_iZwda30z2HpmujK0oxomJxM79umuN6FmMSv133T7372vTrsmWsfk5tI1Mi5NMsJXskoYSswcILzPNauO0k1EdHelYmbOxwoj94LZksUb8aT5F_yshd68sB5ID_4xQwp3P8jjrBeCdb6OmWr4Q7CON4uHokWoAVJ26HNOvleLyDEQTqz0grYQ">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="w-full pt-20 bg-surface-variant min-h-screen">
+    <div class="flex flex-col w-full text-on-surface">
+
+      <!-- =========================================================================
+           HERO SECTION WITH AUTO-SLIDING BACKGROUND CAROUSEL
+           ========================================================================= -->
+      <section class="relative w-full px-margin-mobile md:px-margin py-space-xl overflow-hidden scroll-mt-20" id="hero-section">
+        <!-- Full-width, Full-bleed Background Carousel Container -->
+        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none" id="hero-carousel-container">
+          <!-- Slide 1 -->
+          <div class="hero-bg-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0">
+            <img alt="Dark urban streetwear studio aesthetic with neon STREET CULTURE" class="w-full h-full object-cover object-center scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrBdiYOT-dHoJKxFZB15Ez5Ac2qgrAvfW8SHjRAYOYEJAElU370l6PlE7b_ZxtpKEdIIiyvl1Xqwy18xT4k-6i2OtMsujh4kwc7rOZQ_C9swc4RmkPxlTeG_t_626EO-kbZk1QZcyI6xLTqKq07Rd4jky_v_0f2gSWp4fGoiJD5wVgcGdon6dAOafXpZuZmtti6V7MBDYF7uGPlRENBcBm35rwNNL29YSCT3RmC7fl8">
+          </div>
+          <!-- Slide 2 -->
+          <div class="hero-bg-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-0">
+            <img alt="Dark Tokyo night rain street architecture blur" class="w-full h-full object-cover object-center scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrAExi0PDSHs4EfZs2HY1HQEekybCyIkl9s4HoBjFRi5bM6_GLPWtsHeOBw5BGbOyyegvAS0YuNbFmMxIuFyHJq2sQKSfLJcqv3Z-T9LJBwbVI7geyP5-LHbnokSkjI4FoT_fs4mfoK7ofwNrtFPFBTsX-VpIE9n2bIzIqP7knD6LXoc42rCDQrW_NGEYAfDDV-iRcROjB0xTcMdYXsTRq1m9pxaFLalw7W6L_Lqj2g">
+          </div>
+          <!-- Slide 3 (Active by default) -->
+          <div class="hero-bg-slide absolute inset-0 transition-opacity duration-1000 ease-in-out opacity-100">
+            <img alt="Dark underground graphic design print studio" class="w-full h-full object-cover object-center scale-105" src="https://lh3.googleusercontent.com/aida/ALJJyrBQ1qKPaLdli0JaxQHbGHzyCyFAEsM3Vn86RzQDEleFCjgLaiHsIldilVFVBgnDx2qLtImz74TTHCzQkFWCVOOZZ7AJmqGGcHzOp1ICr-33Dlb_nCfb7JW8084OuQD6IhL-RhQ77BqjopIfRiVXjDEIggxGrzj5LMa9-ReACpTzmpMujgIo2LENUENua10xi1cX5dKMg9EhIRHPJlnw50IHRzThahqcf50xxHQcwac">
+          </div>
+
+          <!-- Lighter 40%-45% Charcoal Tint Overlay with Left-Side Gradient for Contrast & Legibility -->
+          <div class="absolute inset-0 bg-gradient-to-r from-[#131316]/65 via-[#131316]/40 to-[#131316]/30"></div>
+          <div class="absolute inset-0 bg-[#18181b]/35"></div>
+          <div class="absolute inset-0 bg-gradient-to-b from-[#131316]/60 via-transparent to-[#131316]/80"></div>
+        </div>
+
+        <!-- Floating Decorative Sparkles in Background -->
+        <div class="absolute top-12 left-10 text-secondary pointer-events-none select-none opacity-80 animate-pulse z-10">
+          <svg fill="currentColor" height="32" viewBox="0 0 24 24" width="32">
+            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"></path>
+          </svg>
+        </div>
+        <div class="absolute bottom-16 left-1/3 text-primary pointer-events-none select-none opacity-40 z-10">
+          <svg fill="currentColor" height="24" viewBox="0 0 24 24" width="24">
+            <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"></path>
+          </svg>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center z-10">
+          <!-- Left Column: Typography & Bio Statement -->
+          <div class="lg:col-span-7 flex flex-col items-start gap-6 z-10">
+            <!-- Die-cut sticker badge -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 bg-secondary text-on-secondary font-sticker-badge text-sticker-badge uppercase -rotate-2 border-2 border-surface-bright shadow-[3px_3px_0px_#0e0e11] hover:rotate-0 transition-transform duration-200">
+              <span class="text-primary-container">✦</span>
+              <span>DESAIN KOMUNIKASI VISUAL</span>
+            </div>
+
+            <!-- Hero Headline -->
+            <div class="relative flex flex-col -rotate-1 tracking-tight">
+              <div class="inline-block">
+                <span class="font-display-hero text-display-hero-mobile sm:text-display-hero text-on-surface uppercase italic drop-shadow-[5px_5px_0px_#fabc33] leading-none select-none block">
+                  MUHAMMAD
+                </span>
+              </div>
+              <div class="inline-block mt-2">
+                <span class="font-display-hero text-display-hero-mobile sm:text-display-hero text-secondary uppercase italic drop-shadow-[6px_6px_0px_#7a101e] leading-none select-none block">
+                  SATRIA P.E
+                </span>
+              </div>
+            </div>
+
+            <!-- Student Creative Narrative -->
+            <p class="font-body-lg text-body-lg text-tertiary max-w-xl leading-relaxed mt-2 border-l-4 border-secondary pl-4 bg-surface-container/40 py-2">
+              Visual Communication Design (DKV) student crafting high-impact visual identities, neo-brutalist layouts, tactile brand systems, and explorative graphic narratives with raw streetwear energy.
+            </p>
+
+            <!-- CTA & Status Action Row -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- Primary Maroon Button -->
+              <a class="group relative inline-flex items-center gap-3 px-6 py-3.5 bg-primary-container text-white font-label-caps text-label-caps uppercase border-2 border-surface-bright shadow-[4px_4px_0px_#fabc33] hover:shadow-[6px_6px_0px_#fabc33] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 active:shadow-[2px_2px_0px_#fabc33] transition-all" href="#selected-works">
+                <span class="font-bold">VIEW WORKS</span>
+                <span class="material-symbols-outlined text-secondary text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+              </a>
+
+              <!-- Location & Status Badge -->
+              <div class="inline-flex items-center gap-2.5 px-4 py-3 bg-surface-container-high text-on-surface border-2 border-surface-bright shadow-[3px_3px_0px_#0e0e11]">
+                <span class="relative flex h-2.5 w-2.5">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-secondary"></span>
+                </span>
+                <span class="font-label-caps text-label-caps uppercase tracking-wider text-tertiary">Based in Surabaya, ID</span>
+              </div>
+            </div>
+
+            <!-- Micro stats ticker strip -->
+            <div class="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 border-t border-outline-variant/40 w-full text-tertiary font-label-caps text-label-caps uppercase">
+              <div class="flex items-center gap-1.5">
+                <span class="text-secondary font-bold">24+</span>
+                <span>Archived Pieces</span>
+              </div>
+              <span class="text-outline-variant">/</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-secondary font-bold">03</span>
+                <span>Focus Disciplines</span>
+              </div>
+              <span class="text-outline-variant">/</span>
+              <div class="flex items-center gap-1.5">
+                <span class="text-secondary font-bold">100%</span>
+                <span>Underground Grit</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Hero Portrait Frame & Sticker Badges -->
+          <div class="lg:col-span-5 relative flex justify-center lg:justify-end">
+            <!-- Large Floating Sparkle Background Star -->
+            <div class="absolute -top-8 -right-6 text-secondary pointer-events-none select-none z-20">
+              <svg fill="currentColor" height="48" viewBox="0 0 24 24" width="48">
+                <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"></path>
+              </svg>
+            </div>
+            <div class="absolute -bottom-6 -left-8 text-on-surface pointer-events-none select-none z-20">
+              <svg fill="currentColor" height="36" viewBox="0 0 24 24" width="36">
+                <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"></path>
+              </svg>
+            </div>
+
+            <!-- Frame Outer Container -->
+            <div class="relative w-full max-w-sm sm:max-w-md">
+              <!-- Deep Maroon Offset Backing Shadow Layer -->
+              <div class="absolute inset-0 bg-primary-container translate-x-3 translate-y-3 -rotate-1 border-2 border-surface-bright"></div>
+              <!-- Main Portrait Box -->
+              <div class="relative bg-surface-container-highest border-2 border-surface-bright shadow-[8px_8px_0px_#fabc33] p-3">
+                <!-- Window Titlebar / Neo-Brutalist Frame Bar -->
+                <div class="flex items-center justify-between pb-2 mb-2 border-b border-surface-bright font-label-caps text-label-caps uppercase text-tertiary">
+                  <div class="flex items-center gap-1.5">
+                    <span class="w-2.5 h-2.5 bg-primary-container inline-block"></span>
+                    <span class="w-2.5 h-2.5 bg-secondary inline-block"></span>
+                    <span class="w-2.5 h-2.5 bg-surface-bright inline-block"></span>
+                  </div>
+                  <span class="tracking-widest">SATRIA_REBEL_RAW.PNG</span>
+                  <span class="text-secondary">✦</span>
+                </div>
+                <!-- Portrait Photo -->
+                <div class="relative overflow-hidden aspect-square border border-outline-variant bg-surface-container-lowest">
+                  <img alt="Stylized portrait headshot of Muhammad Satria P.E" class="w-full h-full object-cover filter contrast-110 saturate-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-T5zBUrF3YAFcww4bPyOwzCH5qflicAbcxlDW5kfwFwmjiu8nVLELjJyZmCAlGwojMVIZ7jrNzvquArxzgH3LnyoKRMuheSBgLuIkMf9ggG9icwWQg8S6ccrlM7Gd-h4fKfFkAmDM__oAUj0eDeuAc2xOPE5dp1JOxCdJofHP056gEz4RkdKAb4ohNIPP-naZgLPQHdajwAx0IouuaGZkD0Rr2YgRlxawoOvQXlSRgKacb_bTn0c">
+                  <div class="absolute inset-0 bg-gradient-to-t from-surface-container-lowest/80 via-transparent to-transparent pointer-events-none"></div>
+                </div>
+                <!-- Frame Lower Tagbar -->
+                <div class="flex items-center justify-between pt-2 mt-2 font-sticker-badge text-sticker-badge text-on-surface-variant">
+                  <span>DKV // REVISION #09</span>
+                  <span class="text-secondary font-bold">2024 ARCHIVE</span>
+                </div>
+              </div>
+
+              <!-- Die-cut Overlapping Stickers on Portrait -->
+              <div class="absolute -top-4 -left-4 px-3 py-1 bg-surface-bright text-on-surface font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[3px_3px_0px_#0e0e11] -rotate-6 z-30">
+                <span>✦ CREATIVE REBEL</span>
+              </div>
+              <div class="absolute top-1/2 -right-5 px-3 py-1 bg-secondary text-on-secondary font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[3px_3px_0px_#7a101e] rotate-6 z-30">
+                <span>VOL. 24</span>
+              </div>
+              <div class="absolute -bottom-5 right-6 px-3.5 py-1 bg-primary-container text-white font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[3px_3px_0px_#fabc33] -rotate-2 z-30">
+                <span>DKV CREW ⚡</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upgraded BG Indicator & Controls Widget (Bottom-Left Corner of Hero Section) -->
+        <div class="relative max-w-7xl mx-auto pt-8 z-20 flex items-center gap-2">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-surface-container-lowest/90 backdrop-blur border border-surface-bright shadow-[3px_3px_0px_#0e0e11]">
+            <div class="flex items-center gap-1 pr-1 border-r border-outline-variant/40">
+              <span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+              <span class="font-label-caps text-[11px] font-bold tracking-widest uppercase text-tertiary">BG</span>
+            </div>
+            <button aria-label="Previous background" class="w-6 h-6 flex items-center justify-center bg-surface-container-high border border-white/40 text-white text-xs font-mono rounded hover:bg-[#F5B82E] hover:text-black transition-colors cursor-pointer" onclick="prevHeroSlide()" type="button">
+              &lt;
+            </button>
+            <div class="flex items-center gap-1.5 px-1">
+              <button aria-label="Slide 1" class="hero-dot w-2 h-1.5 rounded-full bg-on-surface/30 hover:bg-on-surface/60 transition-all duration-300 cursor-pointer" onclick="setHeroSlide(0)" type="button"></button>
+              <button aria-label="Slide 2" class="hero-dot w-2 h-1.5 rounded-full bg-on-surface/30 hover:bg-on-surface/60 transition-all duration-300 cursor-pointer" onclick="setHeroSlide(1)" type="button"></button>
+              <button aria-label="Slide 3" class="hero-dot w-6 h-1.5 rounded-full bg-secondary transition-all duration-300 cursor-pointer" onclick="setHeroSlide(2)" type="button"></button>
+            </div>
+            <button aria-label="Next background" class="w-6 h-6 flex items-center justify-center bg-surface-container-high border border-white/40 text-white text-xs font-mono rounded hover:bg-[#F5B82E] hover:text-black transition-colors cursor-pointer" onclick="nextHeroSlide()" type="button">
+              &gt;
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           EDUCATION & ABOUT STRIP
+           ========================================================================= -->
+      <section class="w-full bg-primary-container border-y-2 border-surface-bright relative py-space-xl overflow-hidden scroll-mt-20" id="education">
+        <!-- Hazard Micro-Stripe Top & Bottom Decal -->
+        <div class="absolute top-0 left-0 right-0 h-1.5 bg-[repeating-linear-gradient(45deg,#fabc33,#fabc33_10px,#7a101e_10px,#7a101e_20px)] opacity-80"></div>
+        <div class="absolute bottom-0 left-0 right-0 h-1.5 bg-[repeating-linear-gradient(45deg,#fabc33,#fabc33_10px,#7a101e_10px,#7a101e_20px)] opacity-80"></div>
+
+        <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left: Academic Background & Statement -->
+            <div class="lg:col-span-6 flex flex-col gap-4">
+              <div class="inline-flex items-center gap-2 self-start px-2.5 py-1 bg-secondary text-on-secondary font-label-caps text-label-caps uppercase border border-surface-bright shadow-[2px_2px_0px_#0e0e11]">
+                <span>ACADEMIC FOUNDATION</span>
+              </div>
+              <div class="flex flex-col gap-1">
+                <h2 class="font-headline-lg text-headline-lg text-on-surface uppercase tracking-tight">
+                  SMKN 10 SURABAYA
+                </h2>
+                <div class="flex flex-wrap items-center gap-3">
+                  <span class="font-headline-sm text-headline-sm text-secondary uppercase">
+                    Visual Communication Design (DKV)
+                  </span>
+                  <span class="px-2 py-0.5 bg-surface-container-lowest text-tertiary font-label-caps text-label-caps uppercase border border-surface-bright">
+                    Class of 2024 / Active
+                  </span>
+                </div>
+              </div>
+              <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+                Focused on bridging classical visual balance with contemporary streetwear aesthetics, experimental typography, and real-world brand deliverables. Grounded in screen-printing fundamentals, color theory, and digital layout execution.
+              </p>
+              <!-- Education Meta Pills -->
+              <div class="flex flex-wrap gap-2 pt-2">
+                <span class="px-2.5 py-1 bg-surface-container-high/70 text-on-surface font-label-caps text-label-caps uppercase border border-surface-bright">
+                  VOCATIONAL DIPLOMA
+                </span>
+                <span class="px-2.5 py-1 bg-surface-container-high/70 text-on-surface font-label-caps text-label-caps uppercase border border-surface-bright">
+                  PRINT &amp; DIGITAL GRAPHICS
+                </span>
+                <span class="px-2.5 py-1 bg-surface-container-high/70 text-on-surface font-label-caps text-label-caps uppercase border border-surface-bright">
+                  SURABAYA EAST-JAVA
+                </span>
+              </div>
+            </div>
+
+            <!-- Right: Angled Skill Badges Grid -->
+            <div class="lg:col-span-6 flex flex-col gap-3">
+              <div class="flex items-center justify-between pb-2 border-b border-primary/20">
+                <span class="font-label-caps text-label-caps uppercase text-secondary tracking-widest">
+                  CORE TECHNICAL &amp; CREATIVE SKILLS
+                </span>
+                <span class="font-sticker-badge text-sticker-badge text-on-surface">✦ MODULAR TOOLSET</span>
+              </div>
+              <div class="flex flex-wrap gap-2.5 pt-2">
+                <span class="px-3.5 py-2 bg-surface-container-lowest text-on-surface font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[3px_3px_0px_#fabc33] -rotate-1 hover:rotate-0 transition-transform">
+                  ✦ Branding &amp; Identity
+                </span>
+                <span class="px-3.5 py-2 bg-secondary text-on-secondary font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[3px_3px_0px_#0e0e11] rotate-2 hover:rotate-0 transition-transform">
+                  ✦ Experimental Typography
+                </span>
+                <span class="px-3.5 py-2 bg-surface-container-lowest text-on-surface font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[3px_3px_0px_#fabc33] -rotate-2 hover:rotate-0 transition-transform">
+                  ✦ Nirmana 2D/3D
+                </span>
+                <span class="px-3.5 py-2 bg-surface-container-high text-secondary font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[3px_3px_0px_#fabc33] rotate-1 hover:rotate-0 transition-transform">
+                  ✦ Poster Design
+                </span>
+                <span class="px-3.5 py-2 bg-surface-container-lowest text-on-surface font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[3px_3px_0px_#fabc33] rotate-2 hover:rotate-0 transition-transform">
+                  ✦ Editorial Layout
+                </span>
+                <span class="px-3.5 py-2 bg-surface-container-high text-on-surface font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[3px_3px_0px_#fabc33] -rotate-2 hover:rotate-0 transition-transform">
+                  ✦ Vector Illustration
+                </span>
+                <span class="px-3.5 py-2 bg-secondary text-on-secondary font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[3px_3px_0px_#0e0e11] rotate-1 hover:rotate-0 transition-transform">
+                  ✦ Motion &amp; 3D Basics
+                </span>
+              </div>
+              <div class="mt-4 p-3 bg-surface-container-lowest/60 border border-surface-bright flex items-center gap-3">
+                <span class="material-symbols-outlined text-secondary">verified</span>
+                <span class="font-body-sm text-body-sm text-tertiary">
+                  Trained under Indonesian Vocational High School Standard (Kurikulum Merdeka) with industry-ready studio apprenticeships.
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           INTERNSHIP AT ITS SECTION (Single-Column Spotlight Showcase)
+           ========================================================================= -->
+      <section class="w-full px-margin-mobile md:px-margin py-space-2xl scroll-mt-20" id="selected-works">
+        <div class="max-w-7xl mx-auto flex flex-col gap-10">
+          <!-- Section Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b-2 border-surface-bright">
+            <div class="flex flex-col gap-2">
+              <div class="inline-flex items-center gap-2 self-start px-3 py-1 bg-surface-container-high text-secondary font-sticker-badge text-sticker-badge uppercase border border-surface-bright shadow-[2px_2px_0px_#fabc33] -rotate-1">
+                <span>✦ INDUSTRIAL EXPERIENCE</span>
+              </div>
+              <h2 class="font-display-hero text-headline-lg md:text-display-hero uppercase tracking-tight text-on-surface italic drop-shadow-[5px_5px_0px_#fabc33]">
+                INTERNSHIP AT ITS
+              </h2>
+              <p class="font-body-md text-body-md text-tertiary max-w-xl">
+                Visual communication design internship work completed at Institut Teknologi Sepuluh Nopember (ITS) Surabaya — focusing on campus creative event branding, tech innovation symposium identities, and tactile print collateral.
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-label-caps text-label-caps text-secondary uppercase px-3 py-1.5 bg-surface-container-lowest border border-surface-bright">
+                SURABAYA / ITS INTERNSHIP 2024
+              </span>
+            </div>
+          </div>
+
+          <!-- Single-Column Spotlight Poster Viewport Container with Flanking Arrows -->
+          <div class="relative w-full bg-surface-container p-4 md:p-8 border-2 border-surface-bright shadow-[8px_8px_0px_#7a101e] overflow-hidden" id="its-poster-stage-container">
+            <!-- Persistent Ambient Corner Sparkles -->
+            <div class="ambient-sparkle-1 absolute -top-2.5 right-6 text-secondary pointer-events-none select-none z-20">
+              <svg class="drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" fill="#F5B82E" height="34" stroke="#ffffff" stroke-width="1" viewBox="0 0 24 24" width="34">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"></path>
+              </svg>
+            </div>
+            <div class="ambient-sparkle-2 absolute bottom-5 left-4 text-primary pointer-events-none select-none z-20">
+              <svg class="drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" fill="#7A101E" height="28" stroke="#ffffff" stroke-width="1" viewBox="0 0 24 24" width="28">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"></path>
+              </svg>
+            </div>
+            <div class="ambient-sparkle-3 absolute top-14 left-5 text-secondary pointer-events-none select-none z-20 hidden md:block">
+              <svg class="drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" fill="#F5B82E" height="22" stroke="#ffffff" stroke-width="0.8" viewBox="0 0 24 24" width="22">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"></path>
+              </svg>
+            </div>
+            <div class="ambient-sparkle-1 absolute bottom-12 right-6 text-secondary pointer-events-none select-none z-20 hidden md:block">
+              <svg class="drop-shadow-[0_2px_4px_rgba(0,0,0,0.8)]" fill="#F5B82E" height="20" stroke="#ffffff" stroke-width="0.8" viewBox="0 0 24 24" width="20">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"></path>
+              </svg>
+            </div>
+
+            <!-- Neo-brutalist Window Header Bar -->
+            <div class="flex items-center justify-between pb-3 mb-6 border-b-2 border-surface-bright font-label-caps text-label-caps uppercase text-tertiary">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 bg-secondary inline-block"></span>
+                <span class="w-3 h-3 bg-primary-container inline-block"></span>
+                <span class="w-3 h-3 bg-surface-bright inline-block"></span>
+                <span class="font-mono text-xs tracking-wider text-on-surface ml-2">ITS_POSTER_SPOTLIGHT_CAROUSEL.VIEW</span>
+              </div>
+              <span class="px-2.5 py-0.5 bg-surface-container-lowest text-secondary font-sticker-badge text-xs border border-surface-bright" id="its-slide-counter">SLIDE 01 / 03</span>
+            </div>
+
+            <!-- Center Spotlight Stage with Flanking Controls -->
+            <div class="relative w-full flex items-center justify-center gap-3 md:gap-6 py-2" id="its-spotlight-center-stage">
+              <!-- Flanking Left / Prev Arrow Button -->
+              <button aria-label="Previous ITS poster" class="flex-shrink-0 w-11 h-11 md:w-13 md:h-13 flex items-center justify-center bg-surface-container-high border-2 border-white/80 text-white font-mono font-bold text-lg md:text-xl rounded shadow-[3px_3px_0px_#0e0e11] hover:bg-secondary hover:text-on-secondary hover:border-secondary hover:shadow-[4px_4px_0px_#7a101e] transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5 z-20" onclick="prevItsSlide()" type="button">
+                &lt;
+              </button>
+
+              <!-- Single-Column Spotlight Viewport (Supports touch/trackpad horizontal swipe) -->
+              <div class="relative w-full max-w-[490px] overflow-hidden touch-pan-y select-none" id="poster-carousel-viewport">
+                <div class="flex transition-transform duration-500 ease-out will-change-transform" id="its-carousel-track" style="transform: translateX(0%);">
+                  <!-- SLIDE 1 -->
+                  <div class="w-full flex-shrink-0 its-carousel-slide">
+                    <article class="relative bg-surface-container-high border-4 border-[#7a101e] shadow-[6px_6px_0px_#fabc33] flex flex-col h-full overflow-hidden">
+                      <div class="relative w-full aspect-[3/4] bg-surface-container-lowest overflow-hidden">
+                        <img alt="ITS Poster 01" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105 pointer-events-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEVPYRv2N1epXQXbI0Xg917vn-ZDbVOr2gPqUezggDfct1ckZ2VPLr3MR9Y0f7MIBf0-sQjg-CtdE63YDxz1icPFz0-g9E9iZHjxuOK14qSGQR_ECZTmwQhownrrGOUjIISPmjR8-jDmCN7xYp0yGN01p6DVNhv2z_71DlOO_fW7YfpGAENk9nYesEzESD0xm0g4InKF2MRZu4dwfYKCrfZiBCoFuB3cjYGKQLpvNJmc5c0t7LCaE">
+                        <div class="absolute inset-x-0 bottom-0 h-1/3 pointer-events-none bg-gradient-to-t from-[#141416]/65 to-transparent"></div>
+                      </div>
+                    </article>
+                  </div>
+
+                  <!-- SLIDE 2 -->
+                  <div class="w-full flex-shrink-0 its-carousel-slide">
+                    <article class="relative bg-surface-container-high border-4 border-[#7a101e] shadow-[6px_6px_0px_#fabc33] flex flex-col h-full overflow-hidden">
+                      <div class="relative w-full aspect-[3/4] bg-surface-container-lowest overflow-hidden">
+                        <img alt="ITS Poster 02" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105 pointer-events-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9sy7-FpNqC91UF11WpjTftLAzC1DhwxFzXMXqvs0H7iJ-X79BhPBiw8pX0Kqy_R01NSs3yHRkE24QpkVpQwnvTYJVPnNE_qQ_5_t_dQo8M65SJDxTSKOd0uY5MqyHcVo6WKQhliVREwcKw4d4ZxwwRJtcrAi89XKWHfFceO4PYguQ6qzMtl-Gybq3IBIRhPUrmb6yr19gcWPnjuG9mtYhNT-KNdwtRmoEBJCeKecx9wP49tHwNcw">
+                        <div class="absolute inset-x-0 bottom-0 h-1/3 pointer-events-none bg-gradient-to-t from-[#141416]/65 to-transparent"></div>
+                      </div>
+                    </article>
+                  </div>
+
+                  <!-- SLIDE 3 -->
+                  <div class="w-full flex-shrink-0 its-carousel-slide">
+                    <article class="relative bg-surface-container-high border-4 border-[#7a101e] shadow-[6px_6px_0px_#fabc33] flex flex-col h-full overflow-hidden">
+                      <div class="relative w-full aspect-[3/4] bg-surface-container-lowest overflow-hidden">
+                        <img alt="ITS Poster 03" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105 pointer-events-none" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeoOeNKN8ka8VqzZudMBLVMoYl0lka_9LjU0wjD65tTKkpQUrpmGWu_YdqJVRll0A_qCzbx56MNTSQ-4SEjQnnF_qKodd1qmBkskSUadl6EBzcTZT39kuA8mGuklWhfMMmD_gzuP-TpoxH4vG_06MosDM3RODFYUnjypmtPLg8fBqhr8U3OI2gaWxPsYfi5vY5G6Xl-DgU8n356eLzhizNT9FiyR5qhbCalI2IgIiSqcWYTyfcR9E">
+                        <div class="absolute inset-x-0 bottom-0 h-1/3 pointer-events-none bg-gradient-to-t from-[#141416]/65 to-transparent"></div>
+                      </div>
+                    </article>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Flanking Right / Next Arrow Button -->
+              <button aria-label="Next ITS poster" class="flex-shrink-0 w-11 h-11 md:w-13 md:h-13 flex items-center justify-center bg-surface-container-high border-2 border-white/80 text-white font-mono font-bold text-lg md:text-xl rounded shadow-[3px_3px_0px_#0e0e11] hover:bg-secondary hover:text-on-secondary hover:border-secondary hover:shadow-[4px_4px_0px_#7a101e] transition-all cursor-pointer active:translate-x-0.5 active:translate-y-0.5 z-20" onclick="nextItsSlide()" type="button">
+                &gt;
+              </button>
+            </div>
+
+            <!-- Interactive Slide Indicator Dots & Counter Strip Under Spotlight -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6 mt-4 border-t-2 border-surface-bright">
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-surface-container-lowest border border-surface-bright shadow-[2px_2px_0px_#0e0e11]">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span class="font-label-caps text-xs uppercase tracking-wider text-tertiary" id="its-slide-counter-bottom">SPOTLIGHT 01 / 03</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <button aria-label="Poster 1" class="its-pill h-2.5 w-8 rounded-full bg-[#fabc33] shadow-[0_0_8px_#fabc33] transition-all cursor-pointer" onclick="setItsSlide(0)" type="button"></button>
+                <button aria-label="Poster 2" class="its-pill h-2.5 w-3 rounded-full bg-surface-bright hover:bg-tertiary transition-all cursor-pointer" onclick="setItsSlide(1)" type="button"></button>
+                <button aria-label="Poster 3" class="its-pill h-2.5 w-3 rounded-full bg-surface-bright hover:bg-tertiary transition-all cursor-pointer" onclick="setItsSlide(2)" type="button"></button>
+              </div>
+              <span class="font-label-caps text-[11px] text-tertiary uppercase hidden md:inline ml-2">SWIPE, CLICK ARROWS OR DOTS TO CYCLE</span>
+            </div>
+          </div>
+
+          <!-- Full Archive Pill Button -->
+          <div class="flex justify-center pt-2">
+            <a class="inline-flex items-center gap-3 px-8 py-3.5 bg-surface-container-lowest text-on-surface font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[4px_4px_0px_#fabc33] hover:bg-secondary hover:text-on-secondary hover:shadow-[6px_6px_0px_#7a101e] hover:-translate-y-0.5 transition-all" href="#contact">
+              <span class="text-secondary">✦</span>
+              <span>VIEW ITS INTERNSHIP ARCHIVE (ALL COLLATERAL &amp; DESIGN REVIEWS)</span>
+              <span class="material-symbols-outlined text-sm">open_in_new</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           STICKER WORKS SECTION (2-Column Custom Sticker Showcase on Maroon Banner)
+           ========================================================================= -->
+      <section class="w-full px-margin-mobile md:px-margin py-space-2xl border-t-2 border-surface-bright scroll-mt-20" id="sticker-works">
+        <div class="max-w-7xl mx-auto flex flex-col gap-10">
+          <!-- Section Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b-2 border-surface-bright">
+            <div class="flex flex-col gap-2">
+              <div class="inline-flex items-center gap-2 self-start px-3 py-1 bg-surface-container-high text-secondary font-sticker-badge text-sticker-badge uppercase border border-surface-bright shadow-[2px_2px_0px_#fabc33] -rotate-1">
+                <span>✦ DIE-CUT &amp; ILLUSTRATION</span>
+              </div>
+              <h2 class="font-display-hero text-headline-lg md:text-display-hero uppercase tracking-tight text-on-surface italic drop-shadow-[5px_5px_0px_#fabc33]">
+                STICKER WORKS
+              </h2>
+              <p class="font-body-md text-body-md text-tertiary max-w-xl">
+                Custom die-cut vinyl sticker designs, street graphic decals, and explorative vector narratives crafted for subculture apparel &amp; print archives.
+              </p>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-label-caps text-label-caps text-secondary uppercase px-3 py-1.5 bg-surface-container-lowest border border-surface-bright">
+                SURABAYA // STICKER VAULT 2024
+              </span>
+            </div>
+          </div>
+
+          <!-- Maroon Full-Width Showcase Container -->
+          <div class="relative w-full bg-primary-container p-4 md:p-8 border-2 border-surface-bright shadow-[8px_8px_0px_#fabc33] overflow-hidden" id="sticker-showcase-container">
+            <div class="absolute top-0 left-0 right-0 h-2 bg-[repeating-linear-gradient(45deg,#fabc33,#fabc33_10px,#7a101e_10px,#7a101e_20px)] opacity-90 z-20"></div>
+            <div class="absolute bottom-0 left-0 right-0 h-2 bg-[repeating-linear-gradient(45deg,#fabc33,#fabc33_10px,#7a101e_10px,#7a101e_20px)] opacity-90 z-20"></div>
+
+            <!-- Corner Sparkles -->
+            <div class="ambient-sparkle-1 absolute -top-2.5 right-6 text-secondary pointer-events-none select-none z-20">
+              <svg class="drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]" fill="#F5B82E" height="34" stroke="#ffffff" stroke-width="1" viewBox="0 0 24 24" width="34">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"></path>
+              </svg>
+            </div>
+            <div class="ambient-sparkle-2 absolute bottom-5 left-4 text-secondary pointer-events-none select-none z-20">
+              <svg class="drop-shadow-[0_2px_6px_rgba(0,0,0,0.9)]" fill="#F5B82E" height="28" stroke="#ffffff" stroke-width="1" viewBox="0 0 24 24" width="28">
+                <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z"></path>
+              </svg>
+            </div>
+
+            <!-- Window Header Bar -->
+            <div class="flex items-center justify-between pb-3 mb-6 border-b-2 border-secondary/40 font-label-caps text-label-caps uppercase text-tertiary">
+              <div class="flex items-center gap-2">
+                <span class="w-3 h-3 bg-secondary inline-block"></span>
+                <span class="w-3 h-3 bg-surface-container-lowest inline-block"></span>
+                <span class="w-3 h-3 bg-white inline-block"></span>
+                <span class="font-mono text-xs tracking-wider text-white font-bold ml-2">STICKER_ARCHIVE_SHEET.VIEW</span>
+              </div>
+              <span class="px-2.5 py-0.5 bg-surface-container-lowest text-secondary font-sticker-badge text-xs border border-secondary shadow-[2px_2px_0px_#0e0e11]">EDITION [01–02]</span>
+            </div>
+
+            <!-- 2-Column Sticker Sheets Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 my-6">
+              <div class="flex justify-center items-center py-4">
+                <div class="relative aspect-[3/4] w-full max-w-[360px] border-4 border-secondary shadow-[8px_8px_0px_#0e0e11] rotate-[-2deg] transition-transform duration-300 hover:rotate-0 hover:scale-105 group overflow-hidden bg-surface-container-lowest">
+                  <img alt="Custom Sticker Pack 01" class="w-full h-full object-cover select-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDmc3voG8Arn0xOqaGZ60OiO7NvC62X2r9lyxFNPzl_c2TeQ1UFp2VYY4vM0fRRu-SolFTxOuXu-h35CskkRJOrnATqTM8JlIsNExNjacNpSZVlvFL__GItkFP9WpS0PVhxbZGhk5PFsPNrDLmX8DTFzSVfIaDgg9sRYxrU1lgUCDAo2tdxkwjqKlTn2BPJjAwYaXj4kE6Lj5833YysJdQU6sDHXIPnzykgV1Jlev9cmSiSJzpzfpk">
+                </div>
+              </div>
+              <div class="flex justify-center items-center py-4">
+                <div class="relative aspect-[3/4] w-full max-w-[360px] border-4 border-secondary shadow-[8px_8px_0px_#0e0e11] rotate-2 transition-transform duration-300 hover:rotate-0 hover:scale-105 group overflow-hidden bg-surface-container-lowest">
+                  <img alt="Custom Sticker Pack 02" class="w-full h-full object-cover select-none drop-shadow-[0_4px_12px_rgba(0,0,0,0.8)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8DPmnSnwik1pJyzxNwzVPFSOPxWRlXPZC-KvrMVAKS1wJWRfvhX0vBaSdCZ5n13x_XIr-JQsmx9Zjwt-LwZXisOMipzgWGYwDfh-3oWRMIi9PL1CqYZse8FXdY3n_ZKNrVUlyieyjJmYQ7vihxU5ex6wZsuClMjY7F_irNZmIMQU-zHqesUg2e7LyRWSsNyGPvoT5jk5CqWXGv8xITfnYM8A8qQCjwCSB9RSFjCQCE77cgKEpv9I">
+                </div>
+              </div>
+            </div>
+
+            <!-- Container Bottom Meta Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-6 mt-4 border-t-2 border-secondary/40">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-surface-container-lowest border border-secondary shadow-[2px_2px_0px_#0e0e11]">
+                <span class="w-2 h-2 rounded-full bg-secondary"></span>
+                <span class="font-label-caps text-xs uppercase tracking-wider text-secondary font-bold">DIE-CUT VINYL ARCHIVE</span>
+              </div>
+              <span class="font-label-caps text-[11px] text-white uppercase hidden md:inline ml-2 tracking-wider">TACTILE STREETWEAR DECALS &amp; VECTOR PRINTS</span>
+            </div>
+          </div>
+
+          <!-- Bottom Action Archive Bar -->
+          <div class="flex justify-center pt-2">
+            <a class="inline-flex items-center gap-3 px-8 py-3.5 bg-surface-container-lowest text-on-surface font-sticker-badge text-sticker-badge uppercase border-2 border-surface-bright shadow-[4px_4px_0px_#fabc33] hover:bg-secondary hover:text-on-secondary hover:shadow-[6px_6px_0px_#7a101e] hover:-translate-y-0.5 transition-all" href="#contact">
+              <span class="text-secondary">✦</span>
+              <span>REQUEST STICKER PACK VOL.01 (.SVG / .PNG)</span>
+              <span class="material-symbols-outlined text-sm">download</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =========================================================================
+           COLLABORATION & CONTACT SECTION
+           ========================================================================= -->
+      <section class="w-full px-margin-mobile md:px-margin pb-space-2xl scroll-mt-20" id="contact">
+        <div class="max-w-7xl mx-auto">
+          <!-- Big Neo-Brutalist Frame Container -->
+          <div class="relative bg-surface-container p-8 md:p-14 border-2 border-surface-bright shadow-[8px_8px_0px_#fabc33] overflow-hidden">
+            <!-- Corner Accent Sparkles -->
+            <div class="absolute top-6 right-6 text-secondary select-none pointer-events-none">
+              <svg fill="currentColor" height="40" viewBox="0 0 24 24" width="40">
+                <path d="M12 0L14.59 9.41L24 12L14.59 14.59L12 24L9.41 14.59L0 12L9.41 9.41L12 0Z"></path>
+              </svg>
+            </div>
+
+            <div class="flex flex-col items-start max-w-3xl gap-6">
+              <!-- Die-cut Status Badge -->
+              <div class="inline-flex items-center gap-2 px-3 py-1 bg-secondary text-on-secondary font-sticker-badge text-sticker-badge uppercase -rotate-1 border-2 border-surface-bright shadow-[3px_3px_0px_#0e0e11]">
+                <span class="text-primary-container font-bold">●</span>
+                <span>OPEN FOR FREELANCE &amp; COMMISSIONS</span>
+              </div>
+
+              <!-- Massive Display Headline -->
+              <h2 class="font-display-hero text-headline-lg md:text-display-hero uppercase italic tracking-tight text-on-surface leading-none">
+                LET'S <span class="text-secondary underline decoration-primary-container decoration-4">COLLABORATE</span>
+              </h2>
+
+              <p class="font-body-lg text-body-lg text-tertiary leading-relaxed">
+                Have a design brief, streetwear drop, or brand identity project in mind? Reach out directly via your preferred channel. Ready for apprenticeships, commission briefs, and creative visual explorations.
+              </p>
+
+              <!-- Interactive Action Buttons Trio -->
+              <div class="flex flex-wrap items-center gap-4 pt-4 w-full">
+                <!-- WhatsApp Button -->
+                <a class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-primary-container font-label-caps text-label-caps uppercase border-2 border-surface-bright shadow-[4px_4px_0px_#fabc33] hover:shadow-[6px_6px_0px_#fabc33] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 transition-all" href="https://wa.me/6282143146238" rel="noopener noreferrer" target="_blank">
+                  <span class="material-symbols-outlined text-secondary text-lg">chat</span>
+                  <span class="text-white font-bold tracking-wider">+62 821-4314-6238</span>
+                </a>
+
+                <!-- Instagram Button -->
+                <a class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-secondary text-on-secondary font-label-caps text-label-caps border-2 border-surface-bright shadow-[4px_4px_0px_#7a101e] hover:shadow-[6px_6px_0px_#7a101e] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 transition-all" href="https://instagram.com/satriaa.aia" rel="noopener noreferrer" target="_blank">
+                  <span class="material-symbols-outlined text-on-secondary text-lg">alternate_email</span>
+                  <span class="font-bold tracking-wider">@satriaa.aia</span>
+                </a>
+
+                <!-- Direct Email Button -->
+                <a class="inline-flex items-center gap-2.5 px-6 py-3.5 bg-surface-bright font-label-caps text-label-caps border-2 border-surface-bright shadow-[4px_4px_0px_#fabc33] hover:shadow-[6px_6px_0px_#fabc33] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-1 active:translate-y-1 transition-all" href="mailto:satriaafrizal22@gmail.com">
+                  <span class="material-symbols-outlined text-secondary text-lg">mail</span>
+                  <span class="text-white font-bold tracking-wider">satriaafrizal22@gmail.com</span>
+                </a>
+              </div>
+
+              <!-- Bottom Signature / Meta Bar -->
+              <div class="w-full pt-8 mt-4 border-t border-outline-variant/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-label-caps text-label-caps uppercase text-tertiary">
+                <span>© 2025 MUHAMMAD SATRIA P.E — ALL RIGHTS RESERVED</span>
+                <div class="flex items-center gap-2">
+                  <span class="text-secondary">✦</span>
+                  <span>CRAFTED WITH NEO-BRUTALIST ENERGY</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="w-full bg-surface-container-lowest border-t-2 border-surface-bright py-space-xl">
+    <div class="w-full px-margin-mobile md:px-margin flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="flex flex-col items-center md:items-start gap-1">
+        <div class="flex items-center gap-2">
+          <span class="font-headline-md text-headline-md text-on-surface tracking-tighter">SATRIA P.E</span>
+          <span class="font-sticker-badge text-sticker-badge text-secondary">✦ 2024</span>
+        </div>
+        <p class="font-body-sm text-body-sm text-tertiary">Visual Communication Design • Underground Urban Streetwear Graphics Archive</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="font-label-caps text-label-caps uppercase text-on-surface-variant">SMKN 10 SURABAYA DKV</span>
+        <span class="font-label-caps text-label-caps px-2 py-1 bg-primary-container text-white border border-outline">SURABAYA // ID</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE SCRIPTS -->
+  <script>
+    // ==========================================
+    // 1. HERO BACKGROUND AUTO-SLIDE & CONTROLS
+    // ==========================================
+    let currentHeroSlide = 2;
+    const heroSlides = document.querySelectorAll('.hero-bg-slide');
+    const heroDots = document.querySelectorAll('.hero-dot');
+    const totalHeroSlides = heroSlides.length;
+    let heroSlideInterval;
+
+    function setHeroSlide(index) {
+      if (totalHeroSlides === 0) return;
+      currentHeroSlide = (index + totalHeroSlides) % totalHeroSlides;
+      heroSlides.forEach((slide, i) => {
+        if (i === currentHeroSlide) {
+          slide.classList.remove('opacity-0');
+          slide.classList.add('opacity-100');
+        } else {
+          slide.classList.remove('opacity-100');
+          slide.classList.add('opacity-0');
+        }
+      });
+
+      heroDots.forEach((dot, i) => {
+        if (i === currentHeroSlide) {
+          dot.className = 'hero-dot w-6 h-1.5 rounded-full bg-secondary transition-all duration-300 cursor-pointer';
+        } else {
+          dot.className = 'hero-dot w-2 h-1.5 rounded-full bg-on-surface/30 hover:bg-on-surface/60 transition-all duration-300 cursor-pointer';
+        }
+      });
+    }
+
+    function nextHeroSlide() {
+      setHeroSlide(currentHeroSlide + 1);
+      resetAutoAdvance();
+    }
+
+    function prevHeroSlide() {
+      setHeroSlide(currentHeroSlide - 1);
+      resetAutoAdvance();
+    }
+
+    function startAutoAdvance() {
+      heroSlideInterval = setInterval(() => {
+        setHeroSlide(currentHeroSlide + 1);
+      }, 5000);
+    }
+
+    function resetAutoAdvance() {
+      clearInterval(heroSlideInterval);
+      startAutoAdvance();
+    }
+
+    startAutoAdvance();
+
+    // ==========================================
+    // 2. ITS SPOTLIGHT CAROUSEL, SWIPE & STAR BURST
+    // ==========================================
+    let currentItsSlide = 0;
+    const totalItsSlides = 3;
+    const itsTrack = document.getElementById('its-carousel-track');
+    const itsPills = document.querySelectorAll('.its-pill');
+    const itsSlideCounter = document.getElementById('its-slide-counter');
+    const itsSlideCounterBottom = document.getElementById('its-slide-counter-bottom');
+    const posterViewport = document.getElementById('poster-carousel-viewport');
+
+    function triggerPosterStarBurst() {
+      if (!posterViewport) return;
+      const stageContainer = document.getElementById('its-poster-stage-container') || posterViewport.parentElement;
+      const stageRect = stageContainer.getBoundingClientRect();
+      const vpRect = posterViewport.getBoundingClientRect();
+
+      const particleCount = 16;
+      const colors = ['#F5B82E', '#7A101E', '#FFFFFF'];
+
+      const spawnPoints = [
+        { x: vpRect.left, y: vpRect.top },
+        { x: vpRect.right, y: vpRect.top },
+        { x: vpRect.left, y: vpRect.bottom },
+        { x: vpRect.right, y: vpRect.bottom },
+        { x: vpRect.left + vpRect.width * 0.5, y: vpRect.top },
+        { x: vpRect.left + vpRect.width * 0.5, y: vpRect.bottom },
+        { x: vpRect.left, y: vpRect.top + vpRect.height * 0.5 },
+        { x: vpRect.right, y: vpRect.top + vpRect.height * 0.5 }
+      ];
+
+      const vpCenter = {
+        x: vpRect.left + vpRect.width / 2,
+        y: vpRect.top + vpRect.height / 2
+      };
+
+      for (let i = 0; i < particleCount; i++) {
+        const anchor = spawnPoints[i % spawnPoints.length];
+        const jitterX = (Math.random() - 0.5) * 40;
+        const jitterY = (Math.random() - 0.5) * 40;
+        const startX = anchor.x + jitterX;
+        const startY = anchor.y + jitterY;
+
+        let dx = startX - vpCenter.x;
+        let dy = startY - vpCenter.y;
+        const len = Math.hypot(dx, dy) || 1;
+        dx /= len;
+        dy /= len;
+
+        const burstDist = 35 + Math.random() * 60;
+        const targetX = startX + dx * burstDist + (Math.random() - 0.5) * 30;
+        const targetY = startY + dy * burstDist + (Math.random() - 0.5) * 30;
+
+        const starSize = 18 + Math.floor(Math.random() * 16);
+        const color = colors[i % colors.length];
+        const strokeColor = color === '#FFFFFF' ? '#7A101E' : '#FFFFFF';
+        const initialRotation = Math.floor(Math.random() * 360);
+        const targetRotation = initialRotation + (Math.random() > 0.5 ? 45 : -45);
+        const targetScale = 0.5 + Math.random() * 0.7;
+
+        const particle = document.createElement('div');
+        particle.className = 'star-burst-particle';
+        particle.style.left = `${startX - stageRect.left - starSize / 2}px`;
+        particle.style.top = `${startY - stageRect.top - starSize / 2}px`;
+        particle.style.width = `${starSize}px`;
+        particle.style.height = `${starSize}px`;
+        particle.style.transform = `scale(0.3) rotate(${initialRotation}deg)`;
+        particle.style.opacity = '1';
+
+        particle.innerHTML = `
+          <svg viewBox="0 0 24 24" width="${starSize}" height="${starSize}" style="filter: drop-shadow(0 2px 5px rgba(0,0,0,0.8));">
+            <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5Z" fill="${color}" stroke="${strokeColor}" stroke-width="0.8"/>
+          </svg>
+        `;
+
+        stageContainer.appendChild(particle);
+
+        requestAnimationFrame(() => {
+          const transX = targetX - startX;
+          const transY = targetY - startY;
+          particle.style.transform = `translate(${transX}px, ${transY}px) scale(${targetScale}) rotate(${targetRotation}deg)`;
+          particle.style.opacity = '0';
+        });
+
+        setTimeout(() => {
+          if (particle.parentNode) {
+            particle.parentNode.removeChild(particle);
+          }
+        }, 850);
+      }
+    }
+
+    function updateItsCarousel(withBurst = true) {
+      if (!itsTrack) return;
+      itsTrack.style.transform = `translateX(-${currentItsSlide * 100}%)`;
+
+      itsPills.forEach((pill, idx) => {
+        if (idx === currentItsSlide) {
+          pill.className = 'its-pill h-2.5 w-8 rounded-full bg-[#fabc33] shadow-[0_0_8px_#fabc33] transition-all cursor-pointer';
+        } else {
+          pill.className = 'its-pill h-2.5 w-3 rounded-full bg-surface-bright hover:bg-tertiary transition-all cursor-pointer';
+        }
+      });
+
+      const displayNum = `0${currentItsSlide + 1} / 03`;
+      if (itsSlideCounter) itsSlideCounter.textContent = `SLIDE ${displayNum}`;
+      if (itsSlideCounterBottom) itsSlideCounterBottom.textContent = `SPOTLIGHT ${displayNum}`;
+
+      if (withBurst) {
+        triggerPosterStarBurst();
+      }
+    }
+
+    function setItsSlide(idx) {
+      currentItsSlide = (idx + totalItsSlides) % totalItsSlides;
+      updateItsCarousel(true);
+    }
+
+    function nextItsSlide() {
+      setItsSlide(currentItsSlide + 1);
+    }
+
+    function prevItsSlide() {
+      setItsSlide(currentItsSlide - 1);
+    }
+
+    // Touch / Mouse Drag & Trackpad Horizontal Swipe Support for Poster Carousel
+    if (posterViewport) {
+      let startX = 0;
+      let isDragging = false;
+      let wheelCooldown = false;
+
+      posterViewport.addEventListener('pointerdown', (e) => {
+        startX = e.clientX;
+        isDragging = true;
+      });
+
+      posterViewport.addEventListener('pointerup', (e) => {
+        if (!isDragging) return;
+        isDragging = false;
+        const diff = e.clientX - startX;
+        if (Math.abs(diff) > 40) {
+          if (diff < 0) nextItsSlide();
+          else prevItsSlide();
+        }
+      });
+
+      posterViewport.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 20) {
+          e.preventDefault();
+          if (wheelCooldown) return;
+          wheelCooldown = true;
+          if (e.deltaX > 0) nextItsSlide();
+          else prevItsSlide();
+          setTimeout(() => { wheelCooldown = false; }, 450);
+        }
+      }, { passive: false });
+    }
+
+    updateItsCarousel(false);
+
+    // ==========================================
+    // 3. NAVBAR ACTIVE HIGHLIGHT ON SCROLL
+    // ==========================================
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('section[id]');
+
+    window.addEventListener('scroll', () => {
+      let current = 'hero-section';
+      sections.forEach((sec) => {
+        const top = sec.offsetTop - 160;
+        if (window.scrollY >= top) {
+          current = sec.getAttribute('id');
+        }
+      });
+
+      navLinks.forEach((link) => {
+        const href = link.getAttribute('href').replace('#', '');
+        if (href === current) {
+          link.className = 'nav-link px-3.5 py-2 font-label-caps text-label-caps uppercase tracking-wider transition-all bg-primary-container text-white font-bold shadow-[2px_2px_0px_#fabc33]';
+        } else {
+          link.className = 'nav-link px-3.5 py-2 font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all';
+        }
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
